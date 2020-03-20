@@ -101,3 +101,34 @@ var catDtoMapper = new Mapper<Cat,CatDto>(x => new CatDto
     CutenessLevel = x.CutenessLevel
 });
 ```
+
+Now, that's where it gets interesting, inside our `personDtoMapper`, when mapping `Person.Cat` to `PersonDto.Cat`, instead of copy pasting the expression, just use `Mapper.Include(x.Cat, catDtoMapper)`!
+```cs
+var personDtoMapper = new Mapper<Person, PersonDto>(x => new PersonDto
+{
+    Id = x.Id,
+    FirstName = x.FirstName,
+    LastName = x.LastName,
+    Cat = Mapper.Include(x.Cat, catDtoMapper) // Here goes even more magic!
+});
+```
+
+Let's add a cat to our person, and find out if it works!
+```cs
+var somePerson = new Person
+{
+    // Other properties from the previous example...
+    Cat = new Cat
+    {
+        Id = 1,
+        CutenessLevel = 9999,
+        Name = "Felix",
+        WeightInGrams = 4180
+    }
+};
+var somePersonDto = personDtoMapper.Map(somePerson);
+Console.WriteLine($"This person has a cute cat of ID {somePersonDto.Cat.Id} named {somePersonDto.Cat.Name}, " +
+                  $"whose cuteness level is {somePersonDto.Cat.CutenessLevel}!");
+```
+
+This prints: `This person has a cute cat of ID 1 named Felix, whose cuteness level is 9999!`.
