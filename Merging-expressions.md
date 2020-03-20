@@ -26,7 +26,7 @@ x => new CatDto
 
 This also works with `IMapper<TInput, TSource>`, using the `Merge` extension method as well:
 ```cs
-catDtoMapper.Merge(x => new CatDto
+var mergedMapper = catDtoMapper.Merge(x => new CatDto
 {
     Name = x.Name + " is a great cat!"
 })
