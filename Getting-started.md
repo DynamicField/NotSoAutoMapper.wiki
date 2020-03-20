@@ -29,7 +29,7 @@ Here, the `PersonDto` class is there to avoid giving a person's `SocialSecurityN
  
 But, we need a way to create a `PersonDto` from an actual `Person`. That's where `Mapper<TInput, TResult>` comes in!
 ```cs
-var mapper = new Mapper<Person, PersonDto>(x => new PersonDto
+var personDtoMapper = new Mapper<Person, PersonDto>(x => new PersonDto
 {
     Id = x.Id,
     FirstName = x.FirstName,
@@ -47,7 +47,7 @@ var somePerson = new Person
     LastName = "Doe",
     SocialSecurityNumber = 999_99_9999
 };
-PersonDto somePersonDto = mapper.Map(somePerson); // Here happens the magic!
+PersonDto somePersonDto = personDtoMapper.Map(somePerson); // Here happens the magic!
 Console.WriteLine($"This person with the ID {somePersonDto.Id} is named {somePersonDto.FirstName} {somePersonDto.LastName}");
 ```
 This code prints `This person with the ID 1 is named John Doe`, awesome!
@@ -55,3 +55,49 @@ This code prints `This person with the ID 1 is named John Doe`, awesome!
 Though that's a bit... simple, a simple method/static expression would do the same, let's use some more interesting stuff!
 
 ## Using `Mapper.Include`
+
+Let's make our data models more complex, now there is a **`Cat`** and a **`CatDto`**, our `Person` now has a `Cat` of type `Cat` (meow! 🐱), and and our `PersonDto` will also have a `Cat`, of type `CatDto`:
+
+```cs
+public class Cat
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; }
+
+    public int CutenessLevel { get; set; }
+
+    public int WeightInGrams { get; set; }
+}
+
+public class CatDto
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; }
+
+    public int CutenessLevel { get; set; }
+}
+
+public class Person
+{
+    // Other properties from the previous example...
+    public Cat Cat { get; set; }
+}
+public class PersonDto
+{
+    // Other properties from the previous example...
+    public CatDto Cat { get; set; }
+}
+```
+This time, we don't want to give the `Cat`'s `WeightInGrams`, why? Privacy, maybe.
+
+Anyway, let's create a mapper for `Cat` -> `CatDto`.
+```cs
+var catDtoMapper = new Mapper<Cat,CatDto>(x => new CatDto
+{
+    Id = x.Id,
+    Name = x.Name,
+    CutenessLevel = x.CutenessLevel
+});
+```
