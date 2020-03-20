@@ -1,5 +1,3 @@
-# Merging expressions
-
 You can merge two `new X { ... }` expressions with the `Merge` extension method:
 
 ```cs
