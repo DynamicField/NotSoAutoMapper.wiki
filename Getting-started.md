@@ -1,5 +1,3 @@
-# Getting started
-
 First, install the [`HandmadeMapper` package](https://www.nuget.org/packages/HandmadeMapper/) from NuGet.
 
 ## Creating our first mapper
