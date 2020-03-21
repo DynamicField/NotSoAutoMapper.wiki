@@ -1,4 +1,3 @@
-[[Getting started]]
-
-Features
-*  [[Merging expressions]]
+* [[Getting started]]
+* Features
+  *  [[Merging expressions]]
