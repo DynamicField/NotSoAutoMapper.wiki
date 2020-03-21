@@ -133,5 +133,5 @@ This prints: `This person has a cute cat of ID 1 named Felix, whose cuteness lev
 
 **Congratulations!** You learned the basics of HandmadeMapper!
 
-## Getting even further
+## Going even further
 If you want to know more about HandmadeMapper's features, take a look at the [[Merging expressions]] page.
