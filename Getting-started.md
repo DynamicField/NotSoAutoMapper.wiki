@@ -131,4 +131,7 @@ Console.WriteLine($"This person has a cute cat of ID {somePersonDto.Cat.Id} name
 
 This prints: `This person has a cute cat of ID 1 named Felix, whose cuteness level is 9999!`.
 
-That's it! If you want to know more about HandmadeMapper's features, take a look at the [[Merging expressions]] page.
+**Congratulations!** You learned the basics of HandmadeMapper!
+
+## Getting even further
+If you want to know more about HandmadeMapper's features, take a look at the [[Merging expressions]] page.
