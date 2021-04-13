@@ -41,7 +41,7 @@ personDtoExpression.Merge(x => new PersonDto
 {
     Cat = new CatDto
     {
-        Name = x.Name + " is awesome!"
+        Name = x.Cat.Name + " is awesome!"
     } 
 }),;
 ```
@@ -53,7 +53,7 @@ x => new PersonDto
     Cat = new CatDto 
     { 
         Id = x.Cat.Id,
-        Name = x.Name + " is awesome!" // !
+        Name = x.Cat.Name + " is awesome!" // !
     }
 }
 ```
