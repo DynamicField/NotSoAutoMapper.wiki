@@ -83,8 +83,8 @@ new Mapper<Book, BookDto>(b => new BookDto
 var personDto = person.MapWith(PersonDto.Mapper);
 ```
 
-### Mapping an `IEnumerable<T>`
-Use `enumerable.MapWith(mapper)`.
+### Mapping an `IEnumerable<T>`/`IQueryable<T>`
+Use `enumerable.MapWith(mapper)`. This can also safely be used with `IQueryable<T>`.
 #### Examples
 ```cs
 new Mapper<Team, TeamDto>(b => new TeamDto
@@ -93,4 +93,7 @@ new Mapper<Team, TeamDto>(b => new TeamDto
     Name = b.Name,
     Members = b.Members.MapWith(PersonDto.Mapper)
 });
+```
+```cs
+var teamDtos = await _context.Teams.MapWith(TeamDto.Mapper).ToListAsync();
 ```
