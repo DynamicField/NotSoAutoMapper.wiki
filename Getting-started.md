@@ -1,4 +1,4 @@
-First, install the [`HandmadeMapper` package](https://www.nuget.org/packages/HandmadeMapper/) from NuGet.
+First, install the [`NotSoAutoMapper` package](https://www.nuget.org/packages/NotSoAutoMapper/) from NuGet.
 
 ## Creating our first mapper
 
@@ -131,7 +131,7 @@ Console.WriteLine($"This person has a cute cat of ID {somePersonDto.Cat.Id} name
 
 This prints: `This person has a cute cat of ID 1 named Felix, whose cuteness level is 9999!`.
 
-**Congratulations!** You learned the basics of HandmadeMapper!
+**Congratulations!** You learned the basics of NotSoAutoMapper!
 
 ## Going even further
-If you want to know more about HandmadeMapper's features, take a look at the [[Merging expressions]] page.
+If you want to know more about NotSoAutoMapper's features, take a look at the [[Merging expressions]] page.
