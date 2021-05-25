@@ -1,4 +1,4 @@
-* [[Getting started]]
+* [[Basics|Home]]
 * Features
   *  [[Merging expressions]]
 * IoC support
