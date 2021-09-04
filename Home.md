@@ -3,7 +3,7 @@
 When building an API, you'll encounter DTOs — also named API models. When using Entity Framework, you'll have to project your database models into your DTOs.
 This should look like something similar to this:
 ```cs
-var people = _dbContext.Select(x => new PersonDto
+var people = await _dbContext.Select(x => new PersonDto
 {
     Id = x.Id,
     FirstName = x.FirstName,
@@ -13,7 +13,7 @@ var people = _dbContext.Select(x => new PersonDto
 
 Then, a problem arises: how to reuse those expressions? The most obvious way to do that is to create a static readonly field with `Expression<Person, PersonDto>`. But, we then hit a roadblock: with EF's `IQueryable<T>`, **expressions are not reusable inside other expressions**. Basically, the following will **throw**:
 ```cs
-var people = _dbContext.Select(x => new PersonDto
+var people = await _dbContext.Select(x => new PersonDto
 {
     Id = x.Id,
     FirstName = x.FirstName,
